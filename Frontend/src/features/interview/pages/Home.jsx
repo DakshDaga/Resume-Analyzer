@@ -18,6 +18,10 @@ const Home = () => {
     const handleGenerateReport = async () => {
         const resumeFile = resumeInputRef.current.files[ 0 ]
         const data = await generateReport({ jobDescription, selfDescription, resumeFile })
+        if (!data) {
+            alert("Failed to generate report. Please make sure you are logged in and try again.")
+            return
+        }
         navigate(`/interview/${data._id}`)
     }
 
