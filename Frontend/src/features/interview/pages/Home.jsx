@@ -3,6 +3,7 @@ import "../style/home.scss"
 import { useInterview } from '../hooks/useInterview.js'
 import { useNavigate } from 'react-router'
 import ThemeToggle from '../../../components/ThemeToggle.jsx'
+import LogoutButton from '../../../components/LogoutButton.jsx'
 
 const Home = () => {
 
@@ -47,6 +48,7 @@ const Home = () => {
                     <div className='app-topbar__right'>
                         <span className='app-topbar__pill'>Workspace</span>
                         <ThemeToggle />
+                        <LogoutButton />
                     </div>
                 </div>
             </header>

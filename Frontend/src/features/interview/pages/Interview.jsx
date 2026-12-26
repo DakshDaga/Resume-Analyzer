@@ -3,6 +3,7 @@ import '../style/interview.scss'
 import { useInterview } from '../hooks/useInterview.js'
 import { useNavigate, useParams } from 'react-router'
 import ThemeToggle from '../../../components/ThemeToggle.jsx'
+import LogoutButton from '../../../components/LogoutButton.jsx'
 
 
 
@@ -117,6 +118,7 @@ const Interview = () => {
                 <div className='interview-topbar__right'>
                     <span className={`score-pill ${scoreColor}`}>{score}% match</span>
                     <ThemeToggle />
+                    <LogoutButton />
                     <button
                         onClick={() => { getResumePdf(interviewId) }}
                         className='button primary-button'>
