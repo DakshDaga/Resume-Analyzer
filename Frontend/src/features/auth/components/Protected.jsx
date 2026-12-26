@@ -3,14 +3,18 @@ import { useAuth } from "../hooks/useAuth";
 
 import React from 'react'
 
-const Protected = ({children}) => {
-    const {loading, user} = useAuth()
+const Protected = ({ children }) => {
+    const { loading, user } = useAuth()
 
-    if(loading){
-        return(<main><h1>Loading....</h1></main>)
+    if (loading) {
+        return (
+            <main className='loading-screen'>
+                <h1>Loading...</h1>
+            </main>
+        )
     }
 
-    if(!user){
+    if (!user) {
         return <Navigate to={"/login"} />
     }
 

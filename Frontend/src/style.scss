@@ -1,8 +1,127 @@
 @use "./style/button.scss";
 
-* {
-    margin: 0%;
-    padding: 0%;
+:root {
+    --bg-page: #f5f6f8;
+    --bg-surface: #ffffff;
+    --bg-elevated: #ffffff;
+    --bg-subtle: #f0f2f5;
+    --bg-hover: #e8ebf0;
+    --bg-inset: #f8f9fb;
+
+    --border: #e3e6ec;
+    --border-subtle: #eceef2;
+    --border-strong: #cdd3de;
+
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+    --text-placeholder: #94a3b8;
+
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --accent-active: #1e40af;
+    --accent-soft: #eff6ff;
+    --accent-soft-hover: #dbeafe;
+    --accent-border: #bfdbfe;
+    --accent-ring: rgba(37, 99, 235, 0.16);
+    --accent-ink: #ffffff;
+
+    --brand-panel: #0f172a;
+    --brand-panel-border: #1e293b;
+    --brand-panel-text: #f8fafc;
+    --brand-panel-muted: #94a3b8;
+    --brand-panel-accent: #3b82f6;
+
+    --success: #059669;
+    --success-text: #047857;
+    --success-bg: #ecfdf5;
+    --success-border: #a7f3d0;
+
+    --warning: #d97706;
+    --warning-text: #b45309;
+    --warning-bg: #fffbeb;
+    --warning-border: #fde68a;
+
+    --danger: #dc2626;
+    --danger-text: #b91c1c;
+    --danger-bg: #fef2f2;
+    --danger-border: #fecaca;
+
+    --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+
+    --topbar-h: 58px;
+
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    color-scheme: light;
+}
+
+[data-theme="dark"] {
+    --bg-page: #0b0d11;
+    --bg-surface: #12151c;
+    --bg-elevated: #171b24;
+    --bg-subtle: #1b1f29;
+    --bg-hover: #232835;
+    --bg-inset: #0f1218;
+
+    --border: #242936;
+    --border-subtle: #1c202b;
+    --border-strong: #343b4d;
+
+    --text-primary: #f1f5f9;
+    --text-secondary: #a8b3c7;
+    --text-muted: #78849a;
+    --text-placeholder: #546076;
+
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+    --accent-active: #1d4ed8;
+    --accent-soft: #13203b;
+    --accent-soft-hover: #192b4f;
+    --accent-border: #1e3a6e;
+    --accent-ring: rgba(59, 130, 246, 0.24);
+    --accent-ink: #ffffff;
+
+    --brand-panel: #0e1118;
+    --brand-panel-border: #242936;
+    --brand-panel-text: #f8fafc;
+    --brand-panel-muted: #8b96ab;
+    --brand-panel-accent: #3b82f6;
+
+    --success: #10b981;
+    --success-text: #34d399;
+    --success-bg: #08241c;
+    --success-border: #144d3b;
+
+    --warning: #f59e0b;
+    --warning-text: #fbbf24;
+    --warning-bg: #271b07;
+    --warning-border: #593b0b;
+
+    --danger: #ef4444;
+    --danger-text: #f87171;
+    --danger-bg: #291013;
+    --danger-border: #5e1d22;
+
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.3);
+
+    color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
 }
 
@@ -10,11 +129,152 @@ html,
 body,
 #root {
     width: 100%;
-    background-color: #161616;
-    color: whitesmoke;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    min-height: 100vh;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.highlight{
-    color: #d20d3b;
+button,
+input,
+textarea {
+    font-family: inherit;
+    font-feature-settings: inherit;
+}
+
+// ── Shared Brand Mark ────────────────────────────────────────────────────────
+.brand-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.925rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    text-decoration: none;
+
+    &__icon {
+        width: 26px;
+        height: 26px;
+        border-radius: 7px;
+        background-color: var(--accent);
+        color: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: var(--shadow-xs);
+        flex-shrink: 0;
+    }
+}
+
+// ── Theme Toggle (Header Icon Button) ────────────────────────────────────────
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    background-color: var(--bg-surface);
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    box-shadow: var(--shadow-xs);
+    flex-shrink: 0;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+
+    &:hover {
+        color: var(--text-primary);
+        border-color: var(--border-strong);
+        background-color: var(--bg-subtle);
+    }
+
+    &:focus-visible {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px var(--accent-ring);
+    }
+}
+
+// ── Loading Screen ───────────────────────────────────────────────────────────
+.loading-screen {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.9rem;
+    background-color: var(--bg-page);
+    padding: 2rem;
+
+    h1 {
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: var(--text-secondary);
+        letter-spacing: -0.01em;
+    }
+
+    &::before {
+        content: "";
+        width: 24px;
+        height: 24px;
+        border: 2.5px solid var(--border-strong);
+        border-top-color: var(--accent);
+        border-radius: 50%;
+        animation: spin 0.7s linear infinite;
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+// ── Fixed Bottom-Right Credit ────────────────────────────────────────────────
+.made-by {
+    position: fixed;
+    right: 1rem;
+    bottom: 0.9rem;
+    z-index: 60;
+    padding: 0.35rem 0.7rem;
+    background-color: var(--bg-elevated);
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    box-shadow: var(--shadow-sm);
+    font-size: 0.72rem;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.005em;
+    pointer-events: none;
+    user-select: none;
+}
+
+// ── Scrollbars ───────────────────────────────────────────────────────────────
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: var(--border-strong);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--text-muted);
 }

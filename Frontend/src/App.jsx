@@ -10,6 +10,7 @@ function App() {
     <AuthProvider>
       <InterviewProvider>
         <RouterProvider router={router}/>
+        <footer className="made-by">Made by Daksh ❤️</footer>
       </InterviewProvider>
     </AuthProvider>
   )
